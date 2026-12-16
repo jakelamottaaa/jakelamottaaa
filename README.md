@@ -24,6 +24,19 @@ A production system running on a self-hosted Linux server that ranks the fastest
 - **Dashboard**: responsive web dashboard plus a small Android wrapper app.
 - **Engineering practice**: 270+ Python modules, 160+ test files, every change via PR with a mandatory CI gate on a self-hosted runner, release controller with health/resource observation and rollback, memory-capped research jobs.
 
+### Screenshots
+
+<sub>Rendered from test data: tickers and numbers are fictional.</sub>
+
+<img alt="Momentum dashboard: four live Top-10 boards with price, change, volume, relative volume and quote age" src="assets/dashboard-desktop.png" width="100%">
+
+<table><tr>
+<td width="72%"><img alt="Research lab: session coverage, evidence catalog and session inspector" src="assets/zenith-laboratory.png" width="100%"></td>
+<td width="28%"><img alt="Mobile dashboard" src="assets/dashboard-mobile.png" width="100%"></td>
+</tr><tr>
+<td align="center"><sub>Research lab</sub></td><td align="center"><sub>Mobile</sub></td>
+</tr></table>
+
 ### System architecture
 
 <picture>
@@ -69,6 +82,8 @@ A production system running on a self-hosted Linux server that ranks the fastest
 
 Web app that takes a trading idea from indicator selection through backtesting to TradingView-ready PineScript.
 
+<img alt="Pinegenerator landing page" src="assets/pinegenerator-home.png" width="100%">
+
 - Strategy builder with 25+ classic, momentum, mean-reversion and market-structure strategies.
 - Backtesting engine reporting return, drawdown, win rate, Sharpe ratio and equity curve.
 - AI assistant for strategy ideas; accounts, plan limits and subscriptions.
@@ -78,6 +93,8 @@ Web app that takes a trading idea from indicator selection through backtesting t
 `Python 3.11` · `TOML` · `pytest` · private · Oct 2026
 
 Command-line screener that scans watchlists on confirmed 1-minute candles with configurable indicators (SMA, EMA, RSI, ATR, ROC and more), crossover/comparison filters, freshness and history checks, and JSON/table output with config hashes for reproducible, auditable scans.
+
+<img alt="Screener demo output: one symbol matched, one filtered, one with no data" src="assets/pine-screener-demo.svg" width="100%">
 
 ---
 
