@@ -22,7 +22,7 @@ A production system running on a self-hosted Linux server that ranks the fastest
 ### System architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
     subgraph SRC["Market data sources"]
         B[("Broker API<br/>quotes + 1-min candles")]
         TV[("Screener API<br/>fallback")]
@@ -113,21 +113,24 @@ gantt
 ### Development activity
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'xyChart':{'plotColorPalette':'#2f81f7, #f78166'}}}}%%
 xychart-beta
     title "Commits per month"
-    x-axis ["Sep 2026", "Oct 2026", "Nov 2026", "Dec 2026 (to 16th)"]
+    x-axis ["Sep 2026", "Oct 2026", "Nov 2026", "Dec 2026*"]
     y-axis "Commits" 0 --> 1200
     bar [942, 558, 1141, 300]
 ```
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'xyChart':{'plotColorPalette':'#2f81f7, #f78166'}}}}%%
 xychart-beta
     title "Merged pull requests per month"
-    x-axis ["Sep 2026", "Oct 2026", "Nov 2026", "Dec 2026 (to 16th)"]
+    x-axis ["Sep 2026", "Oct 2026", "Nov 2026", "Dec 2026*"]
     y-axis "Merged PRs" 0 --> 600
     bar [165, 157, 539, 141]
     line [165, 157, 539, 141]
 ```
+<sub>* December to the 16th.</sub>
 
 ```mermaid
 pie showData
