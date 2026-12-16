@@ -21,126 +21,43 @@ A production system running on a self-hosted Linux server that ranks the fastest
 
 ### System architecture
 
-```mermaid
-flowchart TD
-    subgraph SRC["Market data sources"]
-        B[("Broker API<br/>quotes + 1-min candles")]
-        TV[("Screener API<br/>fallback")]
-    end
-
-    subgraph HOST["Self-hosted Linux server"]
-        BR["Market-data bridge<br/>single authenticated owner"]
-        RK["Ranking engine<br/>4 live Top-10 boards"]
-        SG["Signal engine<br/>trend detection on live candles"]
-        EX["Execution engine<br/>risk gates · sizing · stops"]
-        OB[("Durable outbox<br/>SQLite, deduplicated")]
-        LAB["Research lab<br/>nightly replays"]
-        DB[("Candle and<br/>session archive")]
-    end
-
-    subgraph OUT["Outputs"]
-        UI["Web dashboard<br/>+ Android app"]
-        TG["Telegram alerts"]
-        BK["Broker orders"]
-    end
-
-    B --> BR
-    TV -. "only when primary is down" .-> RK
-    BR --> RK --> UI
-    BR --> DB --> LAB
-    RK --> SG --> OB --> TG
-    SG --> EX --> BK
-    BK -. "reconcile: broker is the ledger" .-> EX
-    LAB -. "settings only after walk-forward gate" .-> EX
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.svg">
+  <img alt="Architecture: broker data flows through a market-data bridge into ranking, signal and execution engines, with alerts to Telegram and a nightly research lab" src="assets/architecture-light.svg" width="100%">
+</picture>
 
 ### From signal to order
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant D as Market-data bridge
-    participant S as Signal engine
-    participant O as Alert outbox
-    participant E as Execution engine
-    participant B as Broker
-
-    D->>S: closed 1-min candle
-    S->>S: evaluate trend signal on board stocks
-    S->>O: BUY event (idempotent key)
-    O-->>O: retry until delivered (Telegram)
-    S->>E: verified signal
-    E->>B: fetch positions and orders
-    B-->>E: fresh account replay
-    alt all risk gates pass
-        E->>B: limit entry + protective stop
-        B-->>E: fill / stop acknowledged
-    else stale data, exposure or loss limit
-        E-->>E: skip entry, log reason
-    end
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/signal-flow-dark.svg">
+  <img alt="Five steps from a closed candle to a protected order, with risk gates that skip the order on failure" src="assets/signal-flow-light.svg" width="100%">
+</picture>
 
 ### Research lab: how a setting earns its way to production
 
-```mermaid
-flowchart TD
-    I["Idea or hypothesis"] --> R["Replay on recorded sessions<br/>(both candle orderings)"]
-    R --> C{"Beats live baseline<br/>and random control?"}
-    C -- no --> X["Rejected and documented"]
-    C -- yes --> W{"Walk-forward gate<br/>on unseen sessions"}
-    W -- fail --> X
-    W -- pass --> F["Frozen challenger<br/>forward-tested on new sessions"]
-    F --> K{"Still ahead?"}
-    K -- no --> X
-    K -- yes --> P["Applied live, within<br/>owner-approved bounds"]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/research-gate-dark.svg">
+  <img alt="Six stages from idea to live; failing any gate rejects the idea" src="assets/research-gate-light.svg" width="100%">
+</picture>
 
-### Trading-day coverage (US Eastern)
+### Trading-day coverage
 
-```mermaid
-gantt
-    title Sessions tracked each trading day
-    dateFormat HH:mm
-    axisFormat %H:%M
-    section Sessions
-    Pre-market          :pre, 04:00, 09:30
-    Regular hours       :rth, 09:30, 16:00
-    After-hours         :post, 16:00, 20:00
-    section Background
-    Nightly research and backfill :crit, 20:00, 23:59
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/sessions-dark.svg">
+  <img alt="Pre-market 04:00-09:30, regular 09:30-16:00, after-hours 16:00-20:00 ET, research overnight" src="assets/sessions-light.svg" width="100%">
+</picture>
 
 ### Development activity
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'xyChart':{'plotColorPalette':'#2f81f7, #f78166'}}}}%%
-xychart-beta
-    title "Commits per month"
-    x-axis ["Sep 2026", "Oct 2026", "Nov 2026", "Dec 2026*"]
-    y-axis "Commits" 0 --> 1200
-    bar [942, 558, 1141, 300]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
+  <img alt="Commits per month: Sep 942, Oct 558, Nov 1,141, Dec 300. Merged PRs: 165, 157, 539, 141" src="assets/activity-light.svg" width="100%">
+</picture>
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'xyChart':{'plotColorPalette':'#2f81f7, #f78166'}}}}%%
-xychart-beta
-    title "Merged pull requests per month"
-    x-axis ["Sep 2026", "Oct 2026", "Nov 2026", "Dec 2026*"]
-    y-axis "Merged PRs" 0 --> 600
-    bar [165, 157, 539, 141]
-    line [165, 157, 539, 141]
-```
-<sub>* December to the 16th.</sub>
-
-```mermaid
-pie showData
-    title Codebase by language (bytes)
-    "Python" : 4141632
-    "HTML" : 374023
-    "JavaScript" : 44462
-    "Shell" : 18677
-    "Java + TypeScript" : 10356
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg">
+  <img alt="Codebase by language: Python 90.3%, HTML 8.2%, other 1.5%" src="assets/languages-light.svg" width="100%">
+</picture>
 
 ## 🧩 Pinegenerator — strategy builder and PineScript generator
 `React 19` · `Tailwind` · `FastAPI` · `MongoDB` · `Docker` · `Stripe` · private · since Jan 2026
