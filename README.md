@@ -19,6 +19,126 @@ A production system running on a self-hosted Linux server that ranks the fastest
 - **Dashboard**: responsive web dashboard plus a small Android wrapper app.
 - **Engineering practice**: 270+ Python modules, 160+ test files, every change via PR with a mandatory CI gate on a self-hosted runner, release controller with health/resource observation and rollback, memory-capped research jobs.
 
+### System architecture
+
+```mermaid
+flowchart LR
+    subgraph SRC["Market data sources"]
+        B[("Broker API<br/>quotes + 1-min candles")]
+        TV[("Screener API<br/>fallback")]
+    end
+
+    subgraph HOST["Self-hosted Linux server"]
+        BR["Market-data bridge<br/>single authenticated owner"]
+        RK["Ranking engine<br/>4 live Top-10 boards"]
+        SG["Signal engine<br/>trend detection on live candles"]
+        EX["Execution engine<br/>risk gates · sizing · stops"]
+        OB[("Durable outbox<br/>SQLite, deduplicated")]
+        LAB["Research lab<br/>nightly replays"]
+        DB[("Candle and<br/>session archive")]
+    end
+
+    subgraph OUT["Outputs"]
+        UI["Web dashboard<br/>+ Android app"]
+        TG["Telegram alerts"]
+        BK["Broker orders"]
+    end
+
+    B --> BR
+    TV -. "only when primary is down" .-> RK
+    BR --> RK --> UI
+    BR --> DB --> LAB
+    RK --> SG --> OB --> TG
+    SG --> EX --> BK
+    BK -. "reconcile: broker is the ledger" .-> EX
+    LAB -. "settings only after walk-forward gate" .-> EX
+```
+
+### From signal to order
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant D as Market-data bridge
+    participant S as Signal engine
+    participant O as Alert outbox
+    participant E as Execution engine
+    participant B as Broker
+
+    D->>S: closed 1-min candle
+    S->>S: evaluate trend signal on board stocks
+    S->>O: BUY event (idempotent key)
+    O-->>O: retry until delivered (Telegram)
+    S->>E: verified signal
+    E->>B: fetch positions and orders
+    B-->>E: fresh account replay
+    alt all risk gates pass
+        E->>B: limit entry + protective stop
+        B-->>E: fill / stop acknowledged
+    else stale data, exposure or loss limit
+        E-->>E: skip entry, log reason
+    end
+```
+
+### Research lab: how a setting earns its way to production
+
+```mermaid
+flowchart TD
+    I["Idea or hypothesis"] --> R["Replay on recorded sessions<br/>(both candle orderings)"]
+    R --> C{"Beats live baseline<br/>and random control?"}
+    C -- no --> X["Rejected and documented"]
+    C -- yes --> W{"Walk-forward gate<br/>on unseen sessions"}
+    W -- fail --> X
+    W -- pass --> F["Frozen challenger<br/>forward-tested on new sessions"]
+    F --> K{"Still ahead?"}
+    K -- no --> X
+    K -- yes --> P["Applied live, within<br/>owner-approved bounds"]
+```
+
+### Trading-day coverage (US Eastern)
+
+```mermaid
+gantt
+    title Sessions tracked each trading day
+    dateFormat HH:mm
+    axisFormat %H:%M
+    section Sessions
+    Pre-market          :pre, 04:00, 09:30
+    Regular hours       :rth, 09:30, 16:00
+    After-hours         :post, 16:00, 20:00
+    section Background
+    Nightly research and backfill :crit, 20:00, 23:59
+```
+
+### Development activity
+
+```mermaid
+xychart-beta
+    title "Commits per month"
+    x-axis ["Sep 2026", "Oct 2026", "Nov 2026", "Dec 2026 (to 16th)"]
+    y-axis "Commits" 0 --> 1200
+    bar [942, 558, 1141, 300]
+```
+
+```mermaid
+xychart-beta
+    title "Merged pull requests per month"
+    x-axis ["Sep 2026", "Oct 2026", "Nov 2026", "Dec 2026 (to 16th)"]
+    y-axis "Merged PRs" 0 --> 600
+    bar [165, 157, 539, 141]
+    line [165, 157, 539, 141]
+```
+
+```mermaid
+pie showData
+    title Codebase by language (bytes)
+    "Python" : 4141632
+    "HTML" : 374023
+    "JavaScript" : 44462
+    "Shell" : 18677
+    "Java + TypeScript" : 10356
+```
+
 ## 🧩 Pinegenerator — strategy builder and PineScript generator
 `React 19` · `Tailwind` · `FastAPI` · `MongoDB` · `Docker` · `Stripe` · private · since Jan 2026
 
