@@ -1,0 +1,44 @@
+# Hi there 👋
+
+I build data-heavy Python systems for real-time markets: streaming market data, signal engines, backtesting and the ops tooling that keeps them running 24/5 on my own hardware.
+
+Most of my work lives in private repositories. This page summarises what they do and how they're built, **without code, credentials, strategy parameters or results**. Happy to walk through them in an interview.
+
+---
+
+## 📈 Momentum — real-time stock leaderboard and trading platform
+`Python` · `asyncio` · `SQLite` · `JavaScript` · `systemd` · `GitHub Actions` · private · ~2,900 commits · 1,000+ PRs · since Sep 2026
+
+A production system running on a self-hosted Linux server that ranks the fastest-moving US stocks across pre-market, regular and after-hours sessions.
+
+- **Live market data**: native broker API bridge streaming quotes and 1-minute candles, with freshness checks, source fallback and automatic reconnection.
+- **Rankings**: four live Top-10 boards with shared candle and statistics pipelines; stale data is masked, never shown as current.
+- **Signals and alerts**: trend-signal engine on live candles, deduplicated, durable outbox delivering alerts to Telegram.
+- **Automated execution**: risk-gated order engine with position sizing, protective stops, daily-loss limits and reconciliation against the broker as the ledger.
+- **Research lab**: nightly replay/backtest harness with walk-forward validation, control groups and significance checks before any setting can go live.
+- **Dashboard**: responsive web dashboard plus a small Android wrapper app.
+- **Engineering practice**: 270+ Python modules, 160+ test files, every change via PR with a mandatory CI gate on a self-hosted runner, release controller with health/resource observation and rollback, memory-capped research jobs.
+
+## 🧩 Pinegenerator — strategy builder and PineScript generator
+`React 19` · `Tailwind` · `FastAPI` · `MongoDB` · `Docker` · `Stripe` · private · since Jan 2026
+
+Web app that takes a trading idea from indicator selection through backtesting to TradingView-ready PineScript.
+
+- Strategy builder with 25+ classic, momentum, mean-reversion and market-structure strategies.
+- Backtesting engine reporting return, drawdown, win rate, Sharpe ratio and equity curve.
+- AI assistant for strategy ideas; accounts, plan limits and subscriptions.
+- 🌐 Live: https://pinegenerator-frontend.onrender.com
+
+## 🔍 Pine Screener Research — dependency-free Python screener
+`Python 3.11` · `TOML` · `pytest` · private · Oct 2026
+
+Command-line screener that scans watchlists on confirmed 1-minute candles with configurable indicators (SMA, EMA, RSI, ATR, ROC and more), crossover/comparison filters, freshness and history checks, and JSON/table output with config hashes for reproducible, auditable scans.
+
+---
+
+## Public work
+- [career-ops](https://github.com/jakelamottaaa/career-ops) — fork of an AI job-search agent
+- [TradingView-API](https://github.com/jakelamottaaa/TradingView-API) — fork of a TradingView real-time data client
+
+## Toolbox
+**Languages:** Python, JavaScript/TypeScript, SQL, Bash · **Backend:** FastAPI, asyncio, SQLite, MongoDB · **Frontend:** React, Tailwind, HTML/CSS · **Ops:** Linux, systemd, Docker, GitHub Actions, self-hosted CI · **AI:** LLM-assisted development and agent workflows
