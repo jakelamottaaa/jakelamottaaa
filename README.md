@@ -7,7 +7,7 @@ Most of my work lives in private repositories. This page summarises what they do
 ---
 
 ## 📈 Momentum — real-time stock leaderboard and trading platform
-`Python` · `asyncio` · `SQLite` · `JavaScript` · `systemd` · `GitHub Actions` · private · ~2,900 commits · 1,000+ PRs · since Sep 2026
+`Python` · `asyncio` · `SQLite` · `JavaScript` · `systemd` · `GitHub Actions` · private · ~2,900 commits · 1,000+ PRs · started 2023 · in production since Sep 2026
 
 A production system running on a self-hosted Linux server that ranks the fastest-moving US stocks across pre-market, regular and after-hours sessions.
 
