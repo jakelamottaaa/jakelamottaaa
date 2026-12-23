@@ -7,7 +7,7 @@
 
 I build Python platforms that stream live prices, rank stocks, test ideas and place guarded orders, on a server I run myself.
 
-**[See the live page](https://jakelamottaaa.github.io/jakelamottaaa/)** for a moving demo, charts and the design decisions behind the work. My main repositories are private, so there is no code, account data or trading result here. I am happy to walk through them in an interview.
+**[See the live page](https://jakelamottaaa.github.io/jakelamottaaa/)** for a moving demo, charts and the design decisions behind the work. My main repositories are private, so there is no code, account data or trading result here. I am happy to walk through them in an interview: [find me on LinkedIn](https://www.linkedin.com/in/jlcabilin).
 
 ## Momentum: live stock rankings and trading
 
