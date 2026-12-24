@@ -13,7 +13,7 @@ I build Python platforms that stream live prices, rank stocks, test ideas and pl
 
 Four Top 10 boards rank the fastest-moving US stocks before, during and after market hours. The same data drives alerts, automated orders and a nightly research lab.
 
-**3,176** commits · **1,105** merged pull requests · **1,990** automated tests · started 2023, in production since September 2026
+**3,196** commits · **1,114** merged pull requests · **1,994** automated tests · started 2023, in production since September 2026
 
 <img alt="Momentum dashboard with four ranked boards showing price, change, volume and quote age" src="assets/dashboard-desktop.png" width="100%">
 
@@ -31,11 +31,17 @@ Four Top 10 boards rank the fastest-moving US stocks before, during and after ma
 
 `Python` `asyncio` `SQLite` `JavaScript` `systemd` `GitHub Actions`
 
-## Pinegenerator: from trading idea to script
+## Pinegenerator: does a strategy survive its costs?
 
-A web app that goes from picking indicators, through a backtest, to a script that runs on TradingView. More than 25 built-in strategies, accounts and paid plans. [Open the live site](https://pinegenerator-frontend.onrender.com).
+Pick one of 12 strategies, see the result after fees, check whether it was a lucky setting, and test it on later prices. Then copy the same rules as a TradingView script. **[Test a strategy](https://pinegenerator-frontend.onrender.com)**, no account needed.
 
-`React` `Tailwind` `FastAPI` `MongoDB` `Docker` `Stripe`
+`JavaScript` `no dependencies` `European Central Bank data`
+
+## Deskfolio Trainer: practise on real market history
+
+Choose up, out or down on a hidden stretch of history, move forward in time, then compare yourself with simply holding. It installs on a phone and works offline. **[Play a round](https://jakelamottaaa.github.io/deskfolio-trainer/)** or [read the code](https://github.com/jakelamottaaa/deskfolio-trainer).
+
+`JavaScript` `installable web app` `offline`
 
 ## Pine Screener Research: repeatable stock scans
 
