@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>jakelamottaaa: real-time market systems</title>
-<meta name="description" content="Portfolio: a live stock-ranking and trading platform, a strategy builder and a Python screener. How they work, without private code.">
+<meta name="description" content="Portfolio: a live stock-ranking and trading platform, a strategy tester and a trading trainer. How they work, without private code.">
 <meta property="og:title" content="Real-time market systems, built to keep running">
-<meta property="og:description" content="A live stock-ranking and trading platform, a strategy builder and a Python screener.">
+<meta property="og:description" content="A live stock-ranking and trading platform, a strategy tester and a trading trainer.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jakelamottaaa.github.io/jakelamottaaa/">
 <meta property="og:image" content="https://jakelamottaaa.github.io/jakelamottaaa/assets/social.png">
@@ -117,8 +117,8 @@ footer .in{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-conte
   <h2>Momentum ranks the fastest-moving US stocks while they move</h2>
   <p class="lead">Live broker data feeds four Top 10 boards before, during and after market hours. The same data drives alerts, automated orders and a nightly research lab. It is a private project, in production since September 2026.</p>
   <dl class="nums">
-    <div><dt>commits</dt><dd>3,176</dd></div><div><dt>merged pull requests</dt><dd>1,105</dd></div>
-    <div><dt>automated tests</dt><dd>1,990</dd></div><div><dt>small server runs it all</dt><dd>1</dd></div>
+    <div><dt>commits</dt><dd>3,196</dd></div><div><dt>merged pull requests</dt><dd>1,114</dd></div>
+    <div><dt>automated tests</dt><dd>1,994</dd></div><div><dt>small server runs it all</dt><dd>1</dd></div>
   </dl>
   <div class="shots">
     <figure><img style="--r:1.15" src="assets/dashboard-desktop.png" width="1440" height="1651" alt="Momentum dashboard with four ranked boards showing price, change, volume and quote age"><figcaption>Dashboard. <a href="assets/dashboard-desktop.png">Full size</a></figcaption></figure>
@@ -180,14 +180,17 @@ footer .in{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-conte
 
 <section class="band" id="projects" style="padding-top:0"><div class="in">
   <h2>Other projects</h2>
-  <div class="proj"><div><h3>Pinegenerator</h3><p>A web app that takes a trading idea from picking indicators, through a backtest, to a script that runs on TradingView. More than 25 built-in strategies, accounts and paid plans.</p><p class="soft">React, FastAPI, MongoDB, Docker, Stripe</p><p><a href="https://pinegenerator-frontend.onrender.com">Open the live site</a> (the first load can be slow)</p></div>
-    <img src="assets/pinegenerator-home.png" width="1440" height="880" loading="lazy" alt="Pinegenerator home page. The performance figures on it are example values."></div>
+  <p class="lead">The first two run in your browser, with no account.</p>
+  <div class="proj"><div><h3>Pinegenerator</h3><p>Shows whether a trading strategy survives its costs. Pick one of 12 strategies, see the result after fees, check whether it was a lucky setting, and test it on later prices. Then copy the same rules as a TradingView script.</p><p class="soft">Plain JavaScript, no dependencies, European Central Bank data</p><p><a href="https://pinegenerator-frontend.onrender.com">Test a strategy</a></p></div>
+    <img src="assets/pinegenerator-home.png" width="1440" height="880" loading="lazy" alt="Pinegenerator: strategy settings beside a price chart with buy and sell marks and the result after costs"></div>
+  <div class="proj"><div><h3>Deskfolio Trainer</h3><p>Practise trading on hidden stretches of real market history. Choose up, out or down, move forward in time, then compare yourself with simply holding. It installs on a phone and works offline.</p><p class="soft">Plain JavaScript, installable web app, public central bank, OECD and World Bank data</p><p><a href="https://jakelamottaaa.github.io/deskfolio-trainer/">Play a round</a> or <a href="https://github.com/jakelamottaaa/deskfolio-trainer">read the code</a></p></div>
+    <img src="assets/deskfolio-trainer.png" width="1440" height="880" loading="lazy" alt="Deskfolio Trainer: a price chart that stops at today, with buttons for up, out and down"></div>
   <div class="proj"><div><h3>Pine Screener Research</h3><p>A command-line stock screener with no runtime dependencies. Each result records its settings and input data as hashes, so a scan can be repeated and checked.</p><p class="soft">Python standard library, TOML, pytest</p></div>
     <img src="assets/pine-screener-demo.svg" width="880" height="270" loading="lazy" alt="Terminal output of a demo scan: one stock matched, one filtered out, one without data"></div>
 </div></section>
 </main>
 
-<footer class="band red"><div class="in"><div><h2>Ask me how any of it works</h2><p class="lead">The code is private. I am happy to walk through it in an interview.</p></div><div class="acts"><a class="btn" href="https://www.linkedin.com/in/jlcabilin">Message me on LinkedIn</a><a class="btn alt" href="https://github.com/jakelamottaaa">GitHub</a></div></div></footer>
+<footer class="band red"><div class="in"><div><h2>Ask me how any of it works</h2><p class="lead">Most of the code is private. I am happy to walk through it in an interview.</p></div><div class="acts"><a class="btn" href="https://www.linkedin.com/in/jlcabilin">Message me on LinkedIn</a><a class="btn alt" href="https://github.com/jakelamottaaa">GitHub</a></div></div></footer>
 
 <script>
 {
@@ -239,7 +242,7 @@ const send=()=>{
 $('#send').onclick=send;
 
 // Activity, counted from git and GitHub on 24 December 2026
-const data=[['Sep',942,165],['Oct',558,157],['Nov',1141,539],['Dec, to the 24th',535,244]], fmt=n=>n.toLocaleString('en-US');
+const data=[['Sep',942,165],['Oct',558,157],['Nov',1141,539],['Dec, to the 24th',555,253]], fmt=n=>n.toLocaleString('en-US');
 const hot=i=>{
   document.querySelectorAll('.plot').forEach(p=>{p.classList.toggle('dim',i>=0);[...p.children].forEach((m,j)=>m.classList.toggle('hot',i===j))});
   $('#tip').textContent=i<0?'Point at or tap a month to compare both charts.':`${data[i][0]}: ${fmt(data[i][1])} commits, ${fmt(data[i][2])} merged pull requests`;
