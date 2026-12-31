@@ -31,6 +31,31 @@ Four Top 10 boards rank the fastest-moving US stocks before, during and after ma
 
 `Python` `asyncio` `SQLite` `JavaScript` `systemd` `GitHub Actions`
 
+## AI skills I wrote for my coding agents
+
+A skill is a written procedure that a coding agent loads when a task needs it. I wrote 13 skills and one review agent for Claude Code. They hold the rules I would otherwise repeat in every session.
+
+**Release and check production**
+
+- `ship`: takes named pull requests from merge to release. It finds related ones, waits for the tests, runs the release tool, checks the result live and records it.
+- `live-check`: gives one read-only verdict on production: version, price age, newest candle, order engine and login budget.
+- `momentum-production-delivery`: traces a fault from the data feed to the screen, fixes the cause and proves the fix on live data.
+
+**Test trading ideas honestly**
+
+- `replay-study`: sets the rules for a backtest: post the plan first, compare with the live settings, test neighbouring values and say how many variants were tried.
+- `replay-skeptic`: a review agent that may not change anything. It tries to break a study's conclusion before I see a proposal.
+- `momentum-typesafe`: lets AI judge the meaning of news and filings, and keeps prices, risk limits and orders in ordinary code.
+
+**Put other AI models to work**
+
+- `codex`: hands one scoped task to OpenAI Codex in a separate copy of the code. Its answer is untrusted until the changes are read and the tests run again.
+- `agy`: does the same with Google Antigravity, through a wrapper that refuses production folders, credentials and unsafe modes.
+- `agy-council`: asks Claude and two other model runs the same question separately, then compares where they disagree.
+- `agy-plan`, `agy-boost`, `agy-goal`, `agy-teamwork`, `agy-browser`: shortcuts for a second plan, hard bugs, long runs, team runs and web pages, all behind the same wrapper.
+
+I also use skills and plugins by others: [Superpowers](https://github.com/obra/superpowers) (debugging, test-first work, plans and final checks), [grill-me](https://github.com/mattpocock/skills) (questions that test a plan), [TypeSafe](https://docs.typesafe.ai) (typed AI judgments), [Ponytail](https://github.com/DietrichGebert/ponytail) (smaller changes), [Caveman](https://github.com/JuliusBrussee/caveman) (shorter replies).
+
 ## Pinegenerator: does a strategy survive its costs?
 
 Pick one of 12 strategies, see the result after fees, check whether it was a lucky setting, and test it on later prices. Then copy the same rules as a TradingView script. **[Test a strategy](https://pinegenerator-frontend.onrender.com)**, no account needed.
