@@ -5,7 +5,7 @@
 </picture>
 </a>
 
-I build Python platforms that stream live prices, rank stocks, test ideas and place guarded orders, on a server I run myself.
+I build Python platforms that stream live prices, rank stocks, test ideas and place guarded orders, on a server I run myself. I have been an AI practitioner for more than three years.
 
 **[See the live page](https://jakelamottaaa.github.io/jakelamottaaa/)** for a moving demo, charts and the design decisions behind the work. My main repositories are private, so there is no code, account data or trading result here. I am happy to walk through them in an interview: [find me on LinkedIn](https://www.linkedin.com/in/jlcabilin).
 
@@ -30,6 +30,17 @@ Four Top 10 boards rank the fastest-moving US stocks before, during and after ma
 - **Releases prove themselves.** Every change passes the full test run, and each deploy is watched and can roll back.
 
 `Python` `asyncio` `SQLite` `JavaScript` `systemd` `GitHub Actions`
+
+## More than three years of working with AI
+
+I am an AI practitioner: I use AI to build and run real systems, inside limits I set. My way of working went from AI-assisted coding to directing several agents.
+
+- **2023: start with a real problem.** I began Momentum and Pinegenerator with AI-assisted Python, to turn my own trading questions into working tools.
+- **January 2026: let an agent build an app.** An AI app builder produced a full version of Pinegenerator, from the web page to the database. In December I replaced it with a smaller one that has no dependencies.
+- **September 2026: make agents work through pull requests.** Momentum went into production. OpenAI Codex proposed changes on branches, and automated tests decided what could merge.
+- **October 2026: write the rules down.** I gave the agents a rulebook for safety, testing and releases, and added Claude Code as my main coding agent.
+- **November 2026: build a team of agents.** I wrote my own skills, brought in Codex and Google Antigravity for second opinions, and set up an agent that audits the research lab on a schedule.
+- **Today: direct, check, decide.** Agents write most of the code. I set the goal, demand evidence and make the decisions that involve money or risk.
 
 ## AI skills I wrote for my coding agents
 
