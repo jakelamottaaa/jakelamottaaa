@@ -178,6 +178,31 @@ footer .in{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-conte
   </dl>
 </div></section>
 
+<section class="band" id="skills" style="padding-top:0"><div class="in">
+  <h2>AI skills I wrote for my coding agents</h2>
+  <p class="lead">A skill is a written procedure that a coding agent loads when a task needs it. I wrote 13 skills and one review agent for Claude Code. They hold the rules I would otherwise repeat in every session.</p>
+  <h3 style="margin-top:44px">Release and check production</h3>
+  <ul class="gates" style="margin-top:16px">
+    <li><b>ship</b><p>Takes named pull requests from merge to release. It finds related ones, waits for the tests, runs the release tool, checks the result live and records it.</p></li>
+    <li><b>live-check</b><p>Gives one read-only verdict on production: version, price age, newest candle, order engine and login budget.</p></li>
+    <li><b>momentum-production-delivery</b><p>Traces a fault from the data feed to the screen, fixes the cause and proves the fix on live data.</p></li>
+  </ul>
+  <h3 style="margin-top:44px">Test trading ideas honestly</h3>
+  <ul class="gates" style="margin-top:16px">
+    <li><b>replay-study</b><p>Sets the rules for a backtest: post the plan first, compare with the live settings, test neighbouring values and say how many variants were tried.</p></li>
+    <li><b>replay-skeptic</b><p>A review agent that may not change anything. It tries to break a study&#x27;s conclusion before I see a proposal.</p></li>
+    <li><b>momentum-typesafe</b><p>Lets AI judge the meaning of news and filings, and keeps prices, risk limits and orders in ordinary code.</p></li>
+  </ul>
+  <h3 style="margin-top:44px">Put other AI models to work</h3>
+  <ul class="gates" style="margin-top:16px">
+    <li><b>codex</b><p>Hands one scoped task to OpenAI Codex in a separate copy of the code. Its answer is untrusted until the changes are read and the tests run again.</p></li>
+    <li><b>agy</b><p>Does the same with Google Antigravity, through a wrapper that refuses production folders, credentials and unsafe modes.</p></li>
+    <li><b>agy-council</b><p>Asks Claude and two other model runs the same question separately, then compares where they disagree.</p></li>
+    <li><b>agy-plan, agy-boost, agy-goal, agy-teamwork, agy-browser</b><p>Shortcuts for a second plan, hard bugs, long runs, team runs and web pages, all behind the same wrapper.</p></li>
+  </ul>
+  <p class="soft" style="margin-top:32px">I also use skills and plugins by others: <a href="https://github.com/obra/superpowers">Superpowers</a> (debugging, test-first work, plans and final checks), <a href="https://github.com/mattpocock/skills">grill-me</a> (questions that test a plan), <a href="https://docs.typesafe.ai">TypeSafe</a> (typed AI judgments), <a href="https://github.com/DietrichGebert/ponytail">Ponytail</a> (smaller changes), <a href="https://github.com/JuliusBrussee/caveman">Caveman</a> (shorter replies).</p>
+</div></section>
+
 <section class="band" id="projects" style="padding-top:0"><div class="in">
   <h2>Other projects</h2>
   <p class="lead">The first two run in your browser, with no account.</p>
